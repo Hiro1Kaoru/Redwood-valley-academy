@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091426">
+  <meta name="description" content="Redwood Valley Academy — престижная спортивная академия для молодых талантов.">
+  <title>Redwood Valley Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #091426;
+      --navy-2: #0e1e35;
+      --navy-3: #142944;
+      --gold: #c9a45b;
+      --gold-light: #e4c985;
+      --paper: #f3efe6;
+      --muted: #aab4c2;
+      --line: rgba(228,201,133,.25);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--paper); background: var(--navy);
+      font-family: "DM Sans", sans-serif; line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .topline { height: 4px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+    header {
+      position: relative; z-index: 2; border-bottom: 1px solid var(--line);
+      background: rgba(9,20,38,.92);
+    }
+    .nav {
+      max-width: 1180px; margin: auto; padding: 18px 28px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; letter-spacing: .12em; }
+    .crest {
+      width: 48px; height: 54px; display: grid; place-items: center;
+      color: var(--gold-light); font-family: "Playfair Display", serif;
+      font-size: 19px; font-weight: 800; border: 1px solid var(--gold);
+      clip-path: polygon(0 0,100% 0,100% 72%,50% 100%,0 72%);
+      background: linear-gradient(145deg, rgba(201,164,91,.16), transparent);
+    }
+    .brand-name { font-size: 12px; font-weight: 700; line-height: 1.35; }
+    .brand-name span { display: block; color: var(--gold); font-size: 9px; letter-spacing: .28em; margin-top: 4px; }
+    nav { display: flex; gap: 28px; color: #d7dce3; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+    nav a { transition: color .2s; }
+    nav a:hover { color: var(--gold-light); }
+    .hero {
+      min-height: 730px; display: grid; place-items: center; text-align: center;
+      padding: 110px 24px 120px; position: relative; overflow: hidden;
+      background: radial-gradient(ellipse at 50% 35%, rgba(35,58,86,.72), transparent 58%), linear-gradient(180deg, #10223a 0%, #091426 100%);
+    }
+    .hero:before, .hero:after {
+      content: ""; position: absolute; width: 420px; height: 420px; border: 1px solid rgba(201,164,91,.12);
+      transform: rotate(45deg); pointer-events: none;
+    }
+    .hero:before { left: -300px; top: 80px; }
+    .hero:after { right: -300px; bottom: -180px; }
+    .hero-inner { max-width: 900px; position: relative; }
+    .eyebrow { color: var(--gold-light); font-size: 11px; letter-spacing: .34em; text-transform: uppercase; font-weight: 700; }
+    h1 {
+      margin: 24px 0 18px; font: 800 clamp(42px, 7vw, 82px)/1.04 "Playfair Display", serif;
+      letter-spacing: -.035em;
+    }
+    h1 span { color: var(--gold-light); display: block; }
+    .hero-sub { color: #c1cad5; font: 600 clamp(16px, 2vw, 21px)/1.5 "Playfair Display", serif; letter-spacing: .03em; }
+    .hero-rule { width: 72px; height: 1px; background: var(--gold); margin: 34px auto; }
+    .hero-note { color: var(--muted); font-size: 13px; letter-spacing: .04em; }
+    .scroll-cue { margin-top: 55px; color: var(--gold); font-size: 10px; letter-spacing: .25em; text-transform: uppercase; }
+    .scroll-cue:after { content: ""; display: block; width: 1px; height: 38px; background: var(--gold); margin: 12px auto 0; opacity: .7; }
+    main { max-width: 1050px; margin: auto; padding: 0 28px 100px; }
+    .intro {
+      display: grid; grid-template-columns: 180px 1fr; gap: 54px;
+      padding: 82px 0 64px; border-bottom: 1px solid var(--line);
+    }
+    .side-label { color: var(--gold); font-size: 10px; letter-spacing: .25em; text-transform: uppercase; padding-top: 8px; }
+    .intro h2, .section-heading {
+      margin: 0 0 24px; font: 700 clamp(27px, 4vw, 39px)/1.2 "Playfair Display", serif;
+    }
+    .intro p { color: #d2d8df; margin: 0 0 16px; font-size: 15px; }
+    .section { padding: 68px 0 12px; }
+    .section-heading { color: var(--gold-light); font-size: 28px; }
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin: 30px 0 0; }
+    .story-card {
+      padding: 28px; border: 1px solid var(--line);
+      background: linear-gradient(145deg, rgba(20,41,68,.72), rgba(14,30,53,.28));
+    }
+    .story-card .number { color: var(--gold); font: 700 12px "Playfair Display", serif; letter-spacing: .2em; }
+    .story-card h3 { font: 700 20px "Playfair Display", serif; margin: 12px 0; }
+    .story-card p { color: #b9c3cf; font-size: 14px; margin: 0; }
+    .pullquote {
+      margin: 72px 0 30px; padding: 34px 30px; text-align: center;
+      border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold);
+      color: var(--gold-light); font: 700 clamp(22px, 3.6vw, 34px)/1.35 "Playfair Display", serif;
+    }
+    .closing { text-align: center; padding: 48px 0 10px; }
+    .closing .academy { color: var(--gold); font-size: 11px; letter-spacing: .35em; text-transform: uppercase; }
+    .closing h2 { font: 800 clamp(27px, 4vw, 42px)/1.2 "Playfair Display", serif; margin: 16px 0 8px; }
+    .closing p { color: var(--muted); margin: 0; }
+    footer { border-top: 1px solid var(--line); padding: 26px; text-align: center; color: #7f8b9b; font-size: 11px; letter-spacing: .12em; }
+    @media (max-width: 700px) {
+      .nav { padding: 14px 18px; }
+      nav { gap: 14px; font-size: 10px; }
+      nav a:nth-child(2) { display: none; }
+      .hero { min-height: 570px; padding-top: 80px; }
+      .intro { grid-template-columns: 1fr; gap: 16px; padding-top: 60px; }
+      .story-grid { grid-template-columns: 1fr; }
+      main { padding-left: 20px; padding-right: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#top" aria-label="Redwood Valley Academy — наверх">
+        <div class="crest">RV</div>
+        <div class="brand-name">REDWOOD VALLEY<span>ACADEMY</span></div>
+      </a>
+      <nav aria-label="Навигация">
+        <a href="#about">Об академии</a>
+        <a href="#inside">Обратная сторона</a>
+        <a href="#ending">И какой ценой?</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div class="eyebrow">Excellence. Discipline. Victory.</div>
+      <h1>Redwood Valley <span>Academy</span></h1>
+      <div class="hero-sub">Место, где талант становится мастерством,<br>а амбиции приводят к большим победам.</div>
+      <div class="hero-rule"></div>
+      <div class="hero-note">Элитная спортивная академия для тех, кто готов стремиться к вершине.</div>
+      <div class="scroll-cue">Узнать об академии</div>
+    </div>
+  </section>
+
+  <main>
+    <section class="intro" id="about">
+      <div class="side-label">01 / Престиж</div>
+      <div>
+        <h2>Мечта для тех, кто стремится к вершине</h2>
+        <p>Слышали ли вы когда-нибудь о <strong>Redwood Valley Academy</strong>?</p>
+        <p>Одна из самых престижных спортивных академий Америки, собирающая под своей крышей талантливейших молодых спортсменов со всей страны и из-за рубежа. Учреждение, попасть в которое мечтают тысячи юношей и девушек, но удаётся лишь единицам.</p>
+        <p>Redwood Valley Academy — это не просто школа. Это целый мир, созданный ради больших побед, выдающихся достижений и воспитания будущих звёзд мирового спорта.</p>
+        <p>Современные спортивные площадки, специализированные залы и возможности для профессионального развития. Здесь представлены десятки спортивных направлений: от баскетбола, футбола и хоккея до фехтования, фигурного катания и художественной гимнастики. Каждый воспитанник получает возможность совершенствоваться в выбранной дисциплине, соревноваться с сильнейшими и приблизиться к карьере, о которой многие могут только мечтать.</p>
+        <p>Академия открывает перед своими учениками впечатляющие перспективы. Здесь собираются лучшие из лучших — те, кто уже успел заявить о себе, и те, кому только предстоит доказать собственную состоятельность. Для многих поступление в Redwood Valley становится главным достижением юности, а возможность остаться здесь — настоящей привилегией.</p>
+      </div>
+    </section>
+
+    <section class="section" id="inside">
+      <div class="side-label">02 / За пределами рекламных буклетов</div>
+      <h2 class="section-heading">Жизнь среди лучших — не только привилегия, но и испытание</h2>
+      <p style="color:#d2d8df;max-width:790px">В официальных материалах Redwood Valley Academy говорят о возможностях, достижениях и будущих чемпионах. Но сами воспитанники знают и другую сторону этой жизни. Здесь очень высокая конкуренция, серьёзные нагрузки и постоянная необходимость подтверждать свой уровень. Поступление открывает двери академии, но не гарантирует, что спортсмен сможет надолго здесь остаться.</p>
+      <div class="story-grid">
+        <article class="story-card">
+          <div class="number">01 — РЕЗУЛЬТАТЫ</div>
+          <h3>Положение нужно удерживать</h3>
+          <p>Спортивные показатели имеют решающее значение. Если результаты опускаются ниже требований академии, ученик рискует потерять своё место. Даже сильным спортсменам приходится постоянно доказывать, что они достойны оставаться среди лучших.</p>
+        </article>
+        <article class="story-card">
+          <div class="number">02 — НАГРУЗКИ</div>
+          <h3>Цена высоких достижений</h3>
+          <p>Тренировки занимают значительную часть жизни, а контроль физического состояния очень строгий. Вес, здоровье и готовность организма регулярно оцениваются. Не каждый способен выдерживать такой темп без последствий.</p>
+        </article>
+        <article class="story-card">
+          <div class="number">03 — ИЕРАРХИЯ</div>
+          <h3>Неофициальные правила</h3>
+          <p>Формально у всех учеников равные права, однако внутри спортивных коллективов складывается собственная иерархия. Результаты, репутация и личные отношения влияют на то, как к человеку относятся окружающие. Звёздных спортсменов могут уважать, им могут завидовать — а иногда и пытаться оспорить их положение.</p>
+        </article>
+        <article class="story-card">
+          <div class="number">04 — КОНФЛИКТЫ</div>
+          <h3>Соперничество не заканчивается на площадке</h3>
+          <p>Высокие ставки способны обострять обычные разногласия. Между учениками возникают ссоры, травля, открытые столкновения и борьба за влияние. В отдельных историях соперничество может перерасти в давление, угрозы, манипуляции или шантаж.</p>
+        </article>
+      </div>
+      <div class="pullquote">В Redwood Valley недостаточно однажды стать лучшим. Нужно суметь остаться им.</div>
+      <p style="color:#b9c3cf;max-width:790px;font-size:14px">Эта сторона академии редко становится частью её официального образа, но именно она создаёт пространство для личных историй. За спортивными результатами стоят амбиции, дружба, зависть, страх не оправдать ожиданий и отношения, которые далеко не всегда укладываются в правила честного соперничества.</p>
+    </section>
+
+    <section class="closing" id="ending">
+      <div class="academy">Redwood Valley Academy</div>
+      <h2>Место, где каждый стремится к большему.</h2>
+      <p>Твоя история в Redwood Valley Academy только начинается.</p>
+    </section>
+  </main>
+
+  <footer>REDWOOD VALLEY ACADEMY <span style="color:var(--gold)">•</span> EXCELLENCE. DISCIPLINE. VICTORY.</footer>
+</body>
+</html>
